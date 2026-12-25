@@ -95,15 +95,6 @@
             });
         });
 
-        // Skills progress animation
-        function animateSkills() {
-            const skillBars = document.querySelectorAll('.skill-progress-bar');
-            skillBars.forEach(bar => {
-                const width = bar.getAttribute('data-width');
-                bar.style.width = width;
-            });
-        }
-
         // Project filtering
         const filterBtns = document.querySelectorAll('.filter-btn');
         const projectCards = document.querySelectorAll('.project-card');
@@ -127,7 +118,10 @@
                         card.style.opacity = '0';
                         card.style.transform = 'translateY(30px)';
                         setTimeout(() => {
-                            card.style.display = 'none';
+                            // Skip if another filter was chosen in the meantime
+                            if (btn.classList.contains('active')) {
+                                card.style.display = 'none';
+                            }
                         }, 300);
                     }
                 });
@@ -144,11 +138,6 @@
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
-                    
-                    // Animate skills when skills section is visible
-                    if (entry.target.classList.contains('skills')) {
-                        setTimeout(animateSkills, 300);
-                    }
                 }
             });
         }, observerOptions);
@@ -156,11 +145,6 @@
         // Observe all fade-in elements
         document.querySelectorAll('.fade-in').forEach(el => {
             observer.observe(el);
-        });
-
-        // Observe sections for skills animation
-        document.querySelectorAll('section').forEach(section => {
-            observer.observe(section);
         });
 
         // Scroll to top button
@@ -212,7 +196,7 @@
                     throw new Error('Form submission failed');
                 }
             } catch (error) {
-                alert('Oops! There was a problem sending your message. Please try again or contact me directly at u4usmanmajeed313@gmail.com');
+                alert('Oops! There was a problem sending your message. Please try again or contact me directly at hadiyamurad96@gmail.com');
             } finally {
                 // Restore button
                 submitBtn.innerHTML = originalText;
